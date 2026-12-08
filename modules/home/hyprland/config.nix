@@ -98,8 +98,8 @@ let
           done
 
           batch+="keyword binds:scroll_event_delay 0 ; "
-          batch+="keyword bind ALT, mouse_up, sendshortcut, , F14 ; "
-          batch+="keyword bind ALT, mouse_down, sendshortcut, , F15 ; "
+          batch+="keyword bind ALT, mouse_up, sendshortcut, , h ; "
+          batch+="keyword bind ALT, mouse_down, sendshortcut, , k ; "
   
           hyprctl --batch "$batch"
           touch "$state"
