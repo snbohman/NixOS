@@ -96,6 +96,10 @@ let
           for binding in "''${unbinds[@]}"; do
             batch+="keyword unbind $binding ; "
           done
+
+          batch+="keyword binds:scroll_event_delay 0 ; "
+          batch+="keyword bind ALT, mouse_up, sendshortcut, , F14 ; "
+          batch+="keyword bind ALT, mouse_down, sendshortcut, , F15 ; "
   
           hyprctl --batch "$batch"
           touch "$state"
@@ -267,7 +271,6 @@ in
       bind = [
         "$mainMod SHIFT, K, exec, hyprctl switchxkblayout by-tech-gaming-keyboard next"
         "$mainMod SHIFT, U, exec, ghostty --title='NixOS Rebuild' --class='nixos-rebuild' -e bash -c '/home/snbohman/.config/nixos/scripts/logs.sh; echo \"\"; echo \"Press any key to close...\"; read -n1'"
-        "ALT, mouse_up, sendshortcut, , F14"
 
         # mcsr
         "CTRL ALT, M, exec, ${mcsrBindToggle}/bin/mcsr-bind-toggle"
