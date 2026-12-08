@@ -70,6 +70,11 @@
     mcsr-nixos = {
       url = "https://git.uku3lig.net/uku/mcsr-nixos/archive/main.tar.gz";
     };
+
+    evdev-remap = {
+      url = "github:irexiz/evdev-remap";
+      flake = false;
+    };
   };
   outputs =
     { nixpkgs, self, ... }@inputs:
