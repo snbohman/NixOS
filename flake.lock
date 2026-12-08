@@ -33,6 +33,22 @@
         "type": "github"
       }
     },
+    "evdev-remap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1779198479,
+        "narHash": "sha256-bQZ+nmS4DGdpvbroPdO+4DXwK/Q1KCyPGdvnwknljks=",
+        "owner": "irexiz",
+        "repo": "evdev-remap",
+        "rev": "fa3205b0d04faf3018b892cacf1ca556455e8698",
+        "type": "github"
+      },
+      "original": {
+        "owner": "irexiz",
+        "repo": "evdev-remap",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -792,6 +808,7 @@
     },
     "root": {
       "inputs": {
+        "evdev-remap": "evdev-remap",
         "ghostty": "ghostty",
         "home-manager": "home-manager",
         "hypr-contrib": "hypr-contrib",
