@@ -97,12 +97,9 @@ let
             batch+="keyword unbind $binding ; "
           done
 
-          batch+="keyword binds:scroll_event_delay 0 ; "
-          batch+="keyword bind ALT, mouse_up, sendkeystate, , k, down ; "
-          batch+="keyword bind ALT, mouse_up, sendkeystate, , k, up ; "
-          batch+="keyword bind ALT, mouse_down, sendkeystate, , j, down ; "
-          batch+="keyword bind ALT, mouse_down, sendkeystate, , j, up ; "
-  
+          batch+="keyword bind ALT, mouse_up, exec, ${pkgs.wtype}/bin/wtype -k l; "
+          batch+="keyword bind ALT, mouse_down, exec, ${pkgs.wtype}/bin/wtype -k j; "
+
           hyprctl --batch "$batch"
           touch "$state"
           chmod 600 "$state"
