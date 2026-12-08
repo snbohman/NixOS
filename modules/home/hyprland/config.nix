@@ -97,8 +97,15 @@ let
             batch+="keyword unbind $binding ; "
           done
 
-          batch+="keyword bind ALT, mouse_up, exec, ${pkgs.wtype}/bin/wtype -k ]; "
-          batch+="keyword bind ALT, mouse_down, exec, ${pkgs.wtype}/bin/wtype -k [; "
+          batch+="keyword binds:scroll_event_delay 0 ; "
+
+          # Alt + scroll up = one k press and release
+          batch+="keyword bind ALT, mouse_up, sendkeystate, , k, down, activewindow ; "
+          batch+="keyword bind ALT, mouse_up, sendkeystate, , k, up, activewindow ; "
+
+          # Alt + scroll down = one j press and release
+          batch+="keyword bind ALT, mouse_down, sendkeystate, , j, down, activewindow ; "
+          batch+="keyword bind ALT, mouse_down, sendkeystate, , j, up, activewindow ; "
         
 
           hyprctl --batch "$batch"
