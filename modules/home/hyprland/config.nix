@@ -97,8 +97,9 @@ let
             batch+="keyword unbind $binding ; "
           done
 
-          batch+="keyword bind ALT, mouse_up, exec, ${pkgs.wtype}/bin/wtype -k l; "
-          batch+="keyword bind ALT, mouse_down, exec, ${pkgs.wtype}/bin/wtype -k j; "
+          batch+="keyword bind ALT, mouse_up, exec, ${pkgs.wtype}/bin/wtype -k ]; "
+          batch+="keyword bind ALT, mouse_down, exec, ${pkgs.wtype}/bin/wtype -k [; "
+        
 
           hyprctl --batch "$batch"
           touch "$state"
